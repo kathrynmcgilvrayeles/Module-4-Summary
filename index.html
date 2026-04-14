@@ -1,0 +1,292 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Module 4 Summary Cube</title>
+    <!-- Tailwind CSS for styling -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&display=swap" rel="stylesheet">
+    
+    <!-- Configure Tailwind with Brand Colours -->
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        navy: '#1f2a52',
+                        teal: '#00bec7',
+                        lightCyan: '#d2f0f0',
+                        greyBlue: '#8fa1a6',
+                        mediumCyan: '#aed9d9'
+                    }
+                }
+            }
+        }
+    </script>
+
+    <style>
+        body {
+            font-family: 'Inter', sans-serif;
+            perspective: 1000px; /* For 3D effect */
+            background-color: #f8fafc; /* Very Light Grey/White Background */
+            color: #1f2a52; /* Navy Text */
+        }
+
+        .cube-container {
+            width: 200px;
+            height: 200px;
+            position: relative;
+            margin: 40px auto 70px auto; 
+            transform-style: preserve-3d;
+            animation: rotateCube 20s infinite linear; /* Gentle continuous rotation */
+        }
+
+        /* PAUSE ROTATION ON HOVER/TOUCH */
+        .cube-container:hover {
+            animation-play-state: paused;
+        }
+
+        .cube-face {
+            position: absolute;
+            width: 200px;
+            height: 200px;
+            border: 2px solid #aed9d9; /* Medium Cyan Border */
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.1rem; 
+            font-weight: 700;
+            border-radius: 8px; 
+            box-shadow: 0 4px 20px rgba(31, 42, 82, 0.15);
+            backface-visibility: hidden; 
+            padding: 15px; 
+            line-height: 1.4; 
+            cursor: pointer; 
+            transition: transform 0.2s, filter 0.2s;
+        }
+
+        .cube-face:hover {
+            transform: scale(1.05); /* Visual feedback */
+            filter: brightness(1.1);
+        }
+
+        /* Cube Face Color Assignment (Alternating Navy and Teal) */
+        .cube-face.front, .cube-face.top, .cube-face.left  { 
+            transform: rotateY(0deg) translateZ(100px); 
+            background: linear-gradient(135deg, #1f2a52, #2c3b73); /* Navy Gradient */
+        } 
+        
+        .cube-face.back, .cube-face.bottom, .cube-face.right { 
+            transform: rotateY(180deg) translateZ(100px); 
+            background: linear-gradient(135deg, #00bec7, #009ea6); /* Teal Gradient */
+        } 
+
+        .cube-face.right { transform: rotateY(90deg) translateZ(100px); } 
+        .cube-face.left  { 
+            transform: rotateY(-90deg) translateZ(100px) rotateZ(180deg); 
+        } 
+        .cube-face.top   { transform: rotateX(90deg) translateZ(100px); } 
+        .cube-face.bottom { transform: rotateX(-90deg) translateZ(100px); } 
+        
+        .cube-face span {
+            color: #ffffff; /* White text */
+            text-shadow: 0px 2px 4px rgba(0,0,0,0.3);
+            display: inline-block;
+            text-align: center; 
+        }
+
+        /* Keyframe for continuous rotation */
+        @keyframes rotateCube {
+            0%   { transform: rotateX(15deg) rotateY(0deg); } 
+            25%  { transform: rotateX(105deg) rotateY(90deg); } 
+            50%  { transform: rotateX(20deg) rotateY(180deg); } 
+            75%  { transform: rotateX(285deg) rotateY(270deg); } 
+            100% { transform: rotateX(375deg) rotateY(360deg); }
+        }
+
+        /* Pop-out content animation */
+        .content-box {
+            background-color: #ffffff; 
+            border: 2px solid #00bec7; /* Teal Border */
+            color: #1f2a52; /* Navy Text */
+            border-radius: 12px;
+            padding: 1.5rem;
+            margin-top: 20px; 
+            min-height: 140px; 
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            box-shadow: 0 10px 25px rgba(31, 42, 82, 0.1);
+        }
+
+        .pop-out {
+            opacity: 0;
+            transform: translateY(20px) scale(0.95);
+            transition: opacity 0.3s ease-out, transform 0.3s ease-out;
+        }
+
+        .pop-in {
+            opacity: 1;
+            transform: translateY(0) scale(1);
+            transition: opacity 0.4s ease-out, transform 0.4s ease-out;
+        }
+
+        .fade-in {
+            animation: fadeIn 0.6s ease-in forwards;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        /* Progress Bar Styling */
+        .progress-container {
+            width: 250px;
+            height: 8px;
+            background-color: #d2f0f0; /* Light Cyan Base */
+            border-radius: 4px;
+            margin: 0 auto; 
+            overflow: hidden;
+        }
+
+        .progress-bar {
+            height: 100%;
+            width: 0%;
+            background-color: #00bec7; /* Teal Progress */
+            transition: width 0.5s ease-in-out;
+            border-radius: 4px;
+        }
+    </style>
+</head>
+<body class="flex flex-col items-center justify-center min-h-screen p-6">
+
+    <div class="text-center fade-in max-w-2xl">
+        <span class="text-teal font-bold text-xs uppercase tracking-widest mb-2 block">Module 4 Review</span>
+        <h1 class="text-3xl md:text-4xl font-bold mb-3 text-navy">Module Summary</h1>
+        <p class="text-sm md:text-base text-greyBlue">
+            Select any face of the spinning cube to review the core takeaways from this module. 
+        </p>
+    </div>
+    
+    <!-- The 3D Cube -->
+    <div class="cube-container" id="interactive-cube">
+        <div class="cube-face front" data-point="P1"><span>1. Deeper Learning</span></div>
+        <div class="cube-face back" data-point="P2"><span>2. Versatile Tools</span></div>
+        <div class="cube-face right" data-point="P3"><span>3. Effective Prompting</span></div>
+        <div class="cube-face left" data-point="P4"><span>4. The Learner's Journey</span></div>
+        <div class="cube-face top" data-point="P5"><span>5. Design Iteration</span></div>
+        <div class="cube-face bottom" data-point="P6"><span>6. Human-in-the-Loop</span></div>
+    </div>
+
+    <!-- Progress Indicator -->
+    <div class="fade-in text-center w-full">
+        <h2 class="text-xs font-bold uppercase tracking-wider mb-2 text-greyBlue">Summary Points Reviewed</h2>
+        <div class="progress-container">
+            <div id="progress-bar" class="progress-bar"></div>
+        </div>
+    </div>
+
+    <!-- Content Display Area -->
+    <div id="content-display" class="w-full max-w-2xl content-box fade-in">
+        <p id="content-text" class="text-sm md:text-base leading-relaxed pop-in"></p>
+    </div>
+
+    <script>
+        // Module 4 Core Summaries - Updated to reflect the 6 core summary points
+        const SUMMARY_DETAILS = {
+            "P1": "<strong class='text-teal text-lg block mb-2'>Deeper Learning</strong>Dashboards can take a learner on a deeper dive into knowledge and understanding, moving beyond passive consumption to active engagement.",
+            "P2": "<strong class='text-navy text-lg block mb-2'>Versatile Tools</strong>They can be used for a range of learning and administration tasks. From scaffolding to collaboration, there are many different types of interactive dashboards.",
+            "P3": "<strong class='text-teal text-lg block mb-2'>Effective Prompting</strong>Good prompting information is key to a great dashboard. Define your pedagogical intent, provide visual constraints, and specify the required interactions.",
+            "P4": "<strong class='text-navy text-lg block mb-2'>The Learner's Journey</strong>Take the learner on a journey. Help them navigate your dashboard easily by establishing a clear narrative arc with a beginning, middle, and end.",
+            "P5": "<strong class='text-teal text-lg block mb-2'>Design Iteration</strong>Iteration is key to improving the functionality and message of your dashboard. Observe user behaviour, test prototypes, and refine the design based on data.",
+            "P6": "<strong class='text-navy text-lg block mb-2'>Human-in-the-Loop</strong>The human-in-the-loop is critical. Always check the output information, logic, and functionality carefully before sharing an AI-generated dashboard with learners."
+        };
+
+        const TOTAL_POINTS = Object.keys(SUMMARY_DETAILS).length;
+        // Use a Set to track unique points viewed
+        const viewedPoints = new Set();
+        
+        const contentText = document.getElementById('content-text');
+        const progressBar = document.getElementById('progress-bar');
+        const cubeFaces = document.querySelectorAll('.cube-face');
+
+        /**
+         * Updates the displayed content with a pop-out/pop-in animation.
+         */
+        async function updateContent(text) {
+            // Disable selections during transition
+            cubeFaces.forEach(face => face.style.pointerEvents = 'none');
+
+            // 1. Pop out current content
+            contentText.classList.remove('pop-in');
+            contentText.classList.add('pop-out');
+            
+            // Wait for transition to complete
+            await new Promise(resolve => setTimeout(resolve, 300)); 
+
+            // 2. Update content and pop in new content
+            contentText.innerHTML = text;
+            contentText.classList.remove('pop-out');
+            contentText.classList.add('pop-in');
+
+            // Re-enable selections after content has popped in
+            setTimeout(() => {
+                cubeFaces.forEach(face => face.style.pointerEvents = 'auto');
+            }, 350); 
+        }
+
+        /**
+         * Updates the progress bar visually based on the number of unique points viewed.
+         */
+        function updateProgressBar() {
+            const progress = viewedPoints.size;
+            const percentage = (progress / TOTAL_POINTS) * 100;
+            progressBar.style.width = `${percentage}%`;
+
+            if (progress === TOTAL_POINTS) {
+                // Display a final message when all summaries are viewed
+                setTimeout(() => {
+                    updateContent("<strong class='text-teal text-lg block mb-2'>Module Complete</strong><span class='text-navy'>You have successfully reviewed all six summary points. You may now proceed to the final assessment.</span>");
+                }, 3500); // Waits a few seconds after they read the final point
+            }
+        }
+
+        /**
+         * Handles the click event on a specific cube face.
+         */
+        async function handleFaceClick(event) {
+            const pointKey = event.currentTarget.dataset.point;
+            const summaryText = SUMMARY_DETAILS[pointKey];
+            
+            if (summaryText) {
+                // 1. Display the summary
+                await updateContent(summaryText);
+                
+                // 2. Track view and update progress
+                viewedPoints.add(pointKey);
+                updateProgressBar();
+            }
+        }
+
+        // Initialization function
+        function initializeApp() {
+            // Initial instruction message
+            updateContent("<span class='text-greyBlue italic'>Click on a face of the rotating cube above to explore the module summary points.</span>");
+            updateProgressBar(); 
+
+            // Add event listeners to all cube faces
+            cubeFaces.forEach(face => {
+                face.addEventListener('click', handleFaceClick);
+                face.style.pointerEvents = 'auto'; 
+            });
+        }
+
+        // Start the application
+        initializeApp();
+
+    </script>
+</body>
+</html>
